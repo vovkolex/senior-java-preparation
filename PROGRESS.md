@@ -7,7 +7,7 @@ Baseline: 2026-11-25. Reconstructed from available learning-chat history and rep
 |---|---|---|
 | Java Core / Collections | First pass | equals/hashCode contract vs collisions, mutable keys, HashMap treeification/capacity, comparator equality, collection complexity |
 | JVM | First pass | Check heap/stack/shared references, GC and performance depth |
-| Concurrency / JMM | First pass | Check happens-before, visibility vs atomicity, volatile, synchronized, CAS, locks, CHM compound operations/internals; verify executors/futures/virtual threads depth |
+| Concurrency / JMM | First pass + mock interview CR-08–CR-15 | Reviewed locks/deadlock, volatile/atomicity, interruption, BlockingQueue and ExecutorService; revisit execute vs submit exception behavior, shutdown semantics, and CR-16; verify futures/virtual threads depth |
 | Spring Core / Boot / REST | First pass | Targeted proxy, DI, lifecycle, auto-configuration and REST questions |
 | Spring Transactions | First pass + practice | Self-invocation, propagation, isolation, checked/unchecked rollback, flush vs commit |
 | JPA / Hibernate / Spring Data | First pass + practice | persist vs merge (original remains detached), entity states, flush/clear, LAZY outside context, N+1/JOIN FETCH, Page vs Slice, locking; Q21 Dirty Checking completion unconfirmed |
@@ -34,6 +34,12 @@ Other historical algorithm exercises (prefix sums, Floyd cycle detection) were d
 - Pending verification: Q21 Dirty Checking, mvn clean verify, OF-001 PR status. Check existing state before repeating anything. Do not assume PR is required if workflow says otherwise.
 - OF-002 Service Layer & REST API: next stage; completion not confirmed.
 - Later: Kafka/outbox, idempotency, retries/DLQ, architecture.
+
+## Interview review — 2026-12-01
+- Spoken Java concurrency code review: CR-08–CR-15 covered; CR-16 question asked, independent answer still pending.
+- Corrected misconceptions: sleep does not release monitors; wait does; volatile supplies visibility but not compound atomicity; Thread.interrupted() clears status; submit captures unchecked **and** checked exceptions (from Callable); shutdown() does not wait.
+- Notes: [ExecutorService / execute vs submit / shutdown / CR-13–CR-16](notes/concurrency/executorservice-code-review-cr13-cr16.md).
+- Focused study minutes: unknown (do not infer from transcript timestamps). Next: answer CR-16, then verify via short runnable example.
 
 ## Daily log
 | Date | Track | Focused minutes | Result |
