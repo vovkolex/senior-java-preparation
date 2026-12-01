@@ -7,6 +7,7 @@ These notes are maintained as an interview-oriented knowledge base. New question
 - [Java Core & Collections](java-core-collections.md)
 - [JVM, Memory & GC](jvm-memory-gc.md)
 - [Concurrency & JMM](concurrency-jmm.md)
+- [Java Threading & Async — 17 Interview Q&A](java-threading-interview-qa.md)
 - [Spring Core / Boot / AOP](spring-core.md)
 - [Spring Transactions](spring-transactions-interview-notes.md)
 - [JPA & Hibernate](jpa-hibernate.md)
