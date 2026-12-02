@@ -45,3 +45,15 @@ Interview reminders:
 ## Review focus
 
 Reimplement both algorithms without hints. Explain the invariant, amortized analysis, HashMap vs HashSet and unboxing in English.
+
+## LC-01 Find First Duplicate — 2026-12-02
+
+[Solution](src/main/java/livecoding/FindFirstDuplicate.java) · [Tests](src/test/java/livecoding/FindFirstDuplicateTest.java)
+
+Tesco / Vonage mock interview: 6/10 independently; final implementation improved with guidance. Tests added, execution pending. Next independent review: 2026-12-03.
+
+- Track seen values with HashSet; add returns false for an existing value.
+- Enhanced for-loop avoids quadratic indexed traversal of LinkedList.
+- Average time O(n), worst-case auxiliary space O(n); early return on first repeated value.
+- Contract: non-null input list; skip null elements. Optional cannot represent a present null.
+- Review from scratch and explain complexity in English. Focused time not recorded.
