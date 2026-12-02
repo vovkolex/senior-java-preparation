@@ -50,10 +50,25 @@ Reimplement both algorithms without hints. Explain the invariant, amortized anal
 
 [Solution](src/main/java/livecoding/FindFirstDuplicate.java) · [Tests](src/test/java/livecoding/FindFirstDuplicateTest.java)
 
-Tesco / Vonage mock interview: 6/10 independently; final implementation improved with guidance. Tests added, execution pending. Next independent review: 2026-12-03.
+Tesco / Vonage mock interview: 6/10 independently; final implementation improved with guidance. All 7 tests passed locally (reported in learning chat). Next independent review: 2026-12-03.
 
 - Track seen values with HashSet; add returns false for an existing value.
 - Enhanced for-loop avoids quadratic indexed traversal of LinkedList.
 - Average time O(n), worst-case auxiliary space O(n); early return on first repeated value.
 - Contract: non-null input list; skip null elements. Optional cannot represent a present null.
 - Review from scratch and explain complexity in English. Focused time not recorded.
+
+## LC-02 Group Anagrams — 2026-12-02
+
+[Solution (both approaches)](src/main/java/livecoding/GroupAnagrams.java) · [Tests](src/test/java/livecoding/GroupAnagramsTest.java)
+
+Mock interview: 6.4/10; final implementation 9.8/10 after guidance. Next independent review: 2026-12-03. Tests added; execution pending.
+
+- Sorting produces a canonical key; average time O(n * (1 + k log(k + 1))), additional space O(n * (k + 1)) including result.
+- Frequency counting uses 26 counters, indexed by char - 'a'. Increment counts, not presence flags.
+- Arrays use identity equality; Arrays.toString(int[]) produces a content-based String key.
+- Frequency approach: average O(n * (k + 1)) time and O(n) additional space including result, for fixed alphabet and Java int counters.
+- computeIfAbsent returns an existing non-null value or computes and stores a non-null result; it also computes for a null mapping.
+- Avoid indexed traversal of LinkedList and unnecessary toCharArray allocation.
+- Contract: non-null list and words, lowercase English letters, empty strings allowed, duplicates preserved, order unspecified.
+- Review both approaches and explain complexity independently in English. Focused minutes unknown.
