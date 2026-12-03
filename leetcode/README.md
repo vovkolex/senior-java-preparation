@@ -72,3 +72,17 @@ Mock interview: 6.4/10; final implementation 9.8/10 after guidance. Next indepen
 - Avoid indexed traversal of LinkedList and unnecessary toCharArray allocation.
 - Contract: non-null list and words, lowercase English letters, empty strings allowed, duplicates preserved, order unspecified.
 - Review both approaches and explain complexity independently in English. Focused minutes unknown.
+
+## LC-03 Merge Intervals — 2026-12-03
+
+[Solution](src/main/java/livecoding/MergeIntervals.java) · [Tests](src/test/java/livecoding/MergeIntervalsTest.java)
+
+Mock interview: 7.2/10; final implementation 10/10 by inspection after guidance. Tests added; execution pending. Next independent review: 2026-12-04.
+
+- Sort by start using Arrays.sort(intervals, Comparator.comparingInt(value -> value[0])).
+- Maintain the accumulated interval, not the previous original interval.
+- Merge when start <= currentEnd; extend with Math.max.
+- When a gap appears, sorted starts guarantee no later interval can overlap the accumulated interval.
+- Handle empty input, initialise from the first interval, iterate from index 1, append the final interval after the loop.
+- Worst-case time O(n log n); space O(n) including output and Java object-array sorting workspace.
+- Input array may be reordered. Review independently and explain correctness in English. Focused time not recorded.
